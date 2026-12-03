@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.6](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.5...v3.6.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 22e8acf ([1205427](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/12054276e17438ac5da603d2b3945f76574f5a35))
+* Update google.golang.org/genproto/googleapis/api digest to 28d205f ([41bcd40](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/41bcd40065b266cf30c1c8a38086b130744245dd))
+* Update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([ce2f3be](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/ce2f3bea186032d2e13c64029083747c0bade03a))
+* Update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([4b61981](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/4b619815cc4ae66d167f508cad530a5e096fbe7d))
+* Update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([527217d](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/527217d721734348a745713d2513f6597ffd04ff))
+
 ## [3.6.5](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.4...v3.6.5) (2026-12-01)
 
 
