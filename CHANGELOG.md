@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.7](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.6...v3.6.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* Update opentelemetry-go monorepo to v1.48.0 ([d1040b9](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d1040b9b06057226d1102dcde3402b7abdde2e4f))
+
 ## [3.6.6](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.5...v3.6.6) (2026-12-03)
 
 
