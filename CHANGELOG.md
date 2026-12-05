@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.8](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.7...v3.6.8) (2026-12-05)
+
+
+### Bug Fixes
+
+* Update module golang.org/x/crypto to v0.60.0 ([b332841](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/b33284167e5a65bdf74006ad692d650692a44e90))
+
 ## [3.6.7](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.6...v3.6.7) (2026-12-04)
 
 
