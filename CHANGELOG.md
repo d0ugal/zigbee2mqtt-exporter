@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.8](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.7...v3.6.8) (2026-12-08)
+
+
+### Bug Fixes
+
+* Update module golang.org/x/crypto to v0.60.0 ([b332841](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/b33284167e5a65bdf74006ad692d650692a44e90))
+* Update opentelemetry-go-contrib monorepo to v0.73.0 ([71cd92e](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/71cd92ef81c4f55b63185c802597ec4df3654f72))
+
 ## [3.6.7](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.6...v3.6.7) (2026-12-04)
 
 
