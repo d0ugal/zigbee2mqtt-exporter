@@ -2,7 +2,7 @@ module github.com/d0ugal/zigbee2mqtt-exporter
 
 go 1.26.10
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/d0ugal/promexporter v1.14.78
