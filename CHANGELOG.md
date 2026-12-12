@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.9](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.8...v3.6.9) (2026-12-12)
+
+
+### Bug Fixes
+
+* Update go toolchain directive to v1.27.5 ([e598edb](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/e598edbe0f441c72edb3e41268ed1586b66683f4))
+* Update google.golang.org/genproto/googleapis/api digest to ec42e8b ([c59aed9](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/c59aed9078180222f7755b655ea110ec03eb0f29))
+* Update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([493009e](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/493009e3fc3fbc7d15559ffcd1004ab26a351530))
+* Update module github.com/bytedance/sonic to v1.16.0 ([1144ec9](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/1144ec9d350fcd2f850c2103d018bdc958d264c2))
+* Update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([6c1279d](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/6c1279dc5f5c9e95f2965aff1b13bf21b74c3e32))
+* Update module go.opentelemetry.io/proto/otlp to v1.12.0 ([5184e74](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/5184e74cdb6f255315f6fe89f8512b78e42d1927))
+* Update module golang.org/x/arch to v0.34.0 ([a8c96c2](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/a8c96c287294d495482a11df9f7ef24c75259952))
+* Update module golang.org/x/crypto to v0.61.0 ([d2626df](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d2626df22cb457c6bd7f8cee7bea65610f491a69))
+* Update module golang.org/x/net to v0.65.0 ([5d19910](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/5d199102f0557e3df6772d2bf8b1cd2835ffac3b))
+* Update module google.golang.org/grpc to v1.85.1 ([d048d14](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d048d1496a0a923c69b8e6ca725e53b6c24dacdf))
+* Update module google.golang.org/grpc to v1.86.0 ([589bedf](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/589bedf52a43e40f4070bee55534348dbcef2acf))
+
 ## [3.6.8](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.7...v3.6.8) (2026-12-08)
 
 
