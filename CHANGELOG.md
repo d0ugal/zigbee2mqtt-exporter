@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.10](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.9...v3.6.10) (2026-12-15)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([798e7f1](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/798e7f10bd2f2d81366da77727a072b34d64ee66))
+
 ## [3.6.9](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.8...v3.6.9) (2026-12-12)
 
 
