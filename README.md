@@ -150,6 +150,8 @@ scrape_configs:
 
 ## Grafana Dashboard
 
+![Zigbee2MQTT Exporter dashboard](dashboards/zigbee2mqtt-exporter.png)
+
 An example dashboard covering the exporter's metrics is in [`dashboards/zigbee2mqtt-exporter.json`](dashboards/zigbee2mqtt-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable defaults to `zigbee2mqtt-exporter`; change it if your scrape job has a different name.
 
 ## Device Types
