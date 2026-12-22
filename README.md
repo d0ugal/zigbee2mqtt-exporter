@@ -12,6 +12,7 @@ A Prometheus exporter for Zigbee2MQTT that connects to the WebSocket API and exp
 - `zigbee2mqtt_device_link_quality{device}` - Device link quality (0-255)
 - `zigbee2mqtt_device_power_state{device}` - Device power state (1=ON, 0=OFF)
 - `zigbee2mqtt_device_up{device}` - Device availability status (1=online, 0=offline)
+- `zigbee2mqtt_device_battery_level{device}` - Device battery level (0-100), only for battery-powered devices
 
 ### Device Info Metric
 - `zigbee2mqtt_device_info{device,type,power_source,manufacturer,model_id,supported,disabled,interview_state,software_build_id,date_code}` - Device information (always 1, used for joining)
@@ -146,6 +147,10 @@ scrape_configs:
     static_configs:
       - targets: ['zigbee2mqtt-exporter:8087']
 ```
+
+## Grafana Dashboard
+
+An example dashboard covering the exporter's metrics is in [`dashboards/zigbee2mqtt-exporter.json`](dashboards/zigbee2mqtt-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable defaults to `zigbee2mqtt-exporter`; change it if your scrape job has a different name.
 
 ## Device Types
 
