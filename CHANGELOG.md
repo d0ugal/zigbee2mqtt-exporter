@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.11](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.10...v3.6.11) (2026-12-22)
+
+
+### Bug Fixes
+
+* Update google.golang.org/genproto/googleapis/api digest to 6871568 ([ada50c5](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/ada50c52b5c892b99559162d01a1310feb6c48ac))
+* Update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([7571a9f](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/7571a9f4538628eaafcf4c52896f5ae184abc1df))
+* Update google.golang.org/genproto/googleapis/rpc digest to 6871568 ([e328985](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/e328985a2c67104301c39689f36b0fc0f57b1e85))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.0 ([dc3cce0](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/dc3cce078c15dc22da74ad0091db220aebde7d59))
+* Update module github.com/gabriel-vasile/mimetype to v1.4.17 ([f98e8d5](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/f98e8d584de8c23d0585dce462d05b962480ef72))
+* Update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([c0cfbf9](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/c0cfbf9ad052559ab6092c83fa9571e26dea5e67))
+* Update module github.com/klauspost/compress to v1.21.0 ([21452fb](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/21452fbad9da5b7184669dd1a70f6760ef34a5db))
+* Update module github.com/quic-go/quic-go to v0.67.0 ([588feed](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/588feed9c604982e70b6d8e6e38ef1f02c482b76))
+* Update module golang.org/x/crypto to v0.62.0 ([694aa5d](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/694aa5d662fbbc971fccae2c47e8abca04c4914f))
+
 ## [3.6.10](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.9...v3.6.10) (2026-12-15)
 
 
