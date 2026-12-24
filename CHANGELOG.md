@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.12](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.11...v3.6.12) (2026-12-24)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.1 ([669f15b](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/669f15b1dbdb98824c638871c055f1f08ac58c79))
+* Update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([d718169](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d718169fdb6b6ea3c2eb0afb4ff75416690dad5c))
+* Update module github.com/pandatix/go-abnf to v0.6.0 ([c85fe2c](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/c85fe2c280d4ca4361e0a7c267a2bf59e6d52b13))
+* Update module github.com/prometheus/common to v0.75.0 ([d62c90e](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d62c90e3c9f804544c47519c542c37573bef92f8))
+
 ## [3.6.11](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.10...v3.6.11) (2026-12-22)
 
 
