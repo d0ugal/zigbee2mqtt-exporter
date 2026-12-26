@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.13](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.12...v3.6.13) (2026-12-26)
+
+
+### Bug Fixes
+
+* Update module github.com/bytedance/gopkg to v0.2.0 ([9b99672](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/9b99672d8d7443af224e1e29cb6d99b954786285))
+* Update module github.com/cenkalti/backoff/v7 to v7.1.3 ([e09da27](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/e09da27d73e5d9bde927a9f97b7f8e09cf728010))
+* Update module github.com/gin-gonic/gin to v1.13.0 ([d9fa463](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/d9fa4630b68fb5dd14df52eefeecd9bc0b76fc25))
+
 ## [3.6.12](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.11...v3.6.12) (2026-12-24)
 
 
