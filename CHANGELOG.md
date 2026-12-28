@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.14](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.13...v3.6.14) (2026-12-28)
+
+
+### Bug Fixes
+
+* Update module github.com/cenkalti/backoff/v7 to v7.1.5 ([0e257fe](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/0e257fedcd38e635e6c9de5e9190efb18fd984bc))
+
 ## [3.6.13](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.12...v3.6.13) (2026-12-26)
 
 
