@@ -5,7 +5,7 @@ go 1.26.10
 toolchain go1.27.5
 
 require (
-	github.com/d0ugal/promexporter v1.14.79
+	github.com/d0ugal/promexporter v1.14.80
 	github.com/gorilla/websocket v1.5.3
 	github.com/prometheus/client_golang v1.25.0
 	go.opentelemetry.io/otel v1.48.0
