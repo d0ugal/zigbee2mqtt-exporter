@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.16](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.15...v3.6.16) (2026-12-30)
+
+
+### Bug Fixes
+
+* Update module github.com/cloudwego/base64x to v0.1.8 ([2b403fc](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/2b403fcb8a16d7f43cd278081b66c9f84d8db923))
+* Update module github.com/d0ugal/promexporter to v1.14.80 ([69e872d](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/69e872d26389396a8026d2dc6b0127c7e58997ef))
+
 ## [3.6.15](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.14...v3.6.15) (2026-12-29)
 
 
