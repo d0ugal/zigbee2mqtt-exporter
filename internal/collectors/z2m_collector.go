@@ -21,6 +21,9 @@ import (
 
 // Z2MCollector handles WebSocket connections to Zigbee2MQTT
 type Z2MCollector struct {
+	pingInterval time.Duration
+	readTimeout  time.Duration
+
 	cfg     *config.Config
 	metrics *metrics.Z2MRegistry
 	app     *app.App
@@ -128,10 +131,14 @@ type BridgeDevice struct {
 // NewZ2MCollector creates a new Z2M collector
 func NewZ2MCollector(cfg *config.Config, metrics *metrics.Z2MRegistry, app *app.App) *Z2MCollector {
 	return &Z2MCollector{
-		cfg:        cfg,
-		metrics:    metrics,
-		app:        app,
-		done:       make(chan struct{}),
+		cfg:     cfg,
+		metrics: metrics,
+		app:     app,
+		done:    make(chan struct{}),
+
+		pingInterval: 30 * time.Second,
+		readTimeout:  90 * time.Second,
+
 		deviceInfo: make(map[string]DeviceInfo),
 		ieeeToName: make(map[string]string),
 	}
@@ -226,16 +233,9 @@ func (c *Z2MCollector) run(ctx context.Context) {
 		slog.Info("Successfully connected to Zigbee2MQTT", "url", safeWebSocketURL(c.cfg.WebSocket.URL))
 		c.metrics.WebSocketConnectionStatus.With(prometheus.Labels{}).Set(1)
 
-		// Start reading messages
-		var readCtx context.Context //nolint:contextcheck // Extracting context from span for child operations
-
-		if collectorSpan != nil {
-			readCtx = collectorSpan.Context()
-		} else {
-			readCtx = ctx
-		}
-
-		if err := c.readMessages(readCtx); err != nil {
+		// Reading lasts as long as the connection, so it is not a child of the
+		// connection-attempt span: each message gets its own trace.
+		if err := c.readMessages(ctx); err != nil {
 			slog.Error("Error reading messages", "error", err)
 			c.metrics.WebSocketConnectionStatus.With(prometheus.Labels{}).Set(0)
 		}
@@ -304,71 +304,32 @@ func (c *Z2MCollector) connect(ctx context.Context) error {
 // readMessages reads and processes messages from the WebSocket
 func (c *Z2MCollector) readMessages(ctx context.Context) error {
 	tracer := c.app.GetTracer()
+	conn := c.conn
 
-	var (
-		span    *tracing.CollectorSpan
-		spanCtx context.Context //nolint:contextcheck // Extracting context from span for child operations
-	)
+	stopPings := c.keepAlive(conn)
 
-	if tracer != nil && tracer.IsEnabled() {
-		span = tracer.NewCollectorSpan(ctx, "z2m-collector", "read-messages")
+	defer func() {
+		stopPings()
 
-		span.SetAttributes(
-			attribute.String("websocket.url", safeWebSocketURL(c.cfg.WebSocket.URL)),
-		)
+		_ = conn.Close()
 
-		spanCtx = span.Context()
-		defer span.End()
-	} else {
-		spanCtx = ctx
-	}
+		// The bridge's state is unknown until it is republished on reconnect.
+		c.metrics.BridgeState.Reset()
+	}()
 
 	var messagesRead int
 
 	for {
 		select {
-		case <-spanCtx.Done():
-			if span != nil {
-				span.SetAttributes(
-					attribute.Int("messages.read_total", messagesRead),
-				)
-				span.AddEvent("read_loop_ended")
-			}
-
-			return spanCtx.Err()
+		case <-ctx.Done():
+			return ctx.Err()
 		case <-c.done:
-			if span != nil {
-				span.SetAttributes(
-					attribute.Int("messages.read_total", messagesRead),
-				)
-				span.AddEvent("read_loop_stopped")
-			}
-
 			return nil
 		default:
 		}
 
-		readStart := time.Now()
-
-		var readSpan *tracing.CollectorSpan
-
-		if tracer != nil && tracer.IsEnabled() {
-			readSpan = tracer.NewCollectorSpan(spanCtx, "z2m-collector", "read-message")
-		}
-
-		_, message, err := c.conn.ReadMessage()
-		readDuration := time.Since(readStart)
-
+		_, message, err := conn.ReadMessage()
 		if err != nil {
-			if readSpan != nil {
-				readSpan.SetAttributes(
-					attribute.Float64("read.duration_seconds", readDuration.Seconds()),
-					attribute.Bool("read.success", false),
-				)
-				readSpan.RecordError(err)
-				readSpan.End()
-			}
-
 			if websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseAbnormalClosure) {
 				return fmt.Errorf("unexpected close error: %w", err)
 			}
@@ -376,36 +337,66 @@ func (c *Z2MCollector) readMessages(ctx context.Context) error {
 			return fmt.Errorf("read message error: %w", err)
 		}
 
+		if err := conn.SetReadDeadline(time.Now().Add(c.readTimeout)); err != nil {
+			return fmt.Errorf("set read deadline: %w", err)
+		}
+
 		messagesRead++
 
-		if readSpan != nil {
+		var readSpan *tracing.CollectorSpan
+
+		messageCtx := ctx //nolint:contextcheck // replaced by the span context when tracing
+
+		if tracer != nil && tracer.IsEnabled() {
+			readSpan = tracer.NewCollectorSpan(ctx, "z2m-collector", "read-message")
 			readSpan.SetAttributes(
-				attribute.Float64("read.duration_seconds", readDuration.Seconds()),
-				attribute.Bool("read.success", true),
 				attribute.Int("message.size_bytes", len(message)),
 				attribute.Int("messages.read_count", messagesRead),
 			)
-			readSpan.AddEvent("message_received",
-				attribute.Int("size_bytes", len(message)),
-			)
-		}
-
-		var messageCtx context.Context //nolint:contextcheck // Extracting context from span for child operations
-
-		if readSpan != nil {
 			messageCtx = readSpan.Context()
-		} else {
-			messageCtx = spanCtx
 		}
 
 		c.processMessage(messageCtx, message)
 
-		// Explicitly end the span at the end of each iteration to prevent memory leaks
-		// This ensures spans are properly finalized and can be garbage collected
 		if readSpan != nil {
 			readSpan.End()
 		}
 	}
+}
+
+// keepAlive pings the server and fails reads if nothing comes back, so that a
+// peer which vanished without closing is noticed. It returns a stop function.
+func (c *Z2MCollector) keepAlive(conn *websocket.Conn) func() {
+	extend := func(string) error {
+		return conn.SetReadDeadline(time.Now().Add(c.readTimeout))
+	}
+	conn.SetPongHandler(extend)
+
+	if err := extend(""); err != nil {
+		slog.Warn("Failed to set read deadline", "error", err)
+	}
+
+	stop := make(chan struct{})
+	interval := c.pingInterval
+
+	go func() {
+		ticker := time.NewTicker(interval)
+		defer ticker.Stop()
+
+		for {
+			select {
+			case <-stop:
+				return
+			case <-ticker.C:
+				// WriteControl is safe to call alongside other writers.
+				if err := conn.WriteControl(websocket.PingMessage, nil, time.Now().Add(interval)); err != nil {
+					return
+				}
+			}
+		}
+	}()
+
+	return func() { close(stop) }
 }
 
 // processMessage processes a single WebSocket message
