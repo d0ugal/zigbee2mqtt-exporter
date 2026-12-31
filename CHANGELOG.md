@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.17](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.16...v3.6.17) (2026-12-31)
+
+
+### Bug Fixes
+
+* Update module github.com/gin-contrib/sse to v1.3.0 ([8cabf8b](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/8cabf8bf7e540651b8bb0d1fa4eb309b8d76e929))
+
 ## [3.6.16](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.15...v3.6.16) (2026-12-30)
 
 
