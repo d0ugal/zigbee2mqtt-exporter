@@ -205,25 +205,16 @@ func (c *Z2MCollector) run(ctx context.Context) {
 				collectorSpan.End()
 			}
 
-			c.metrics.WebSocketConnectionStatus.With(prometheus.Labels{}).Set(0)
-			c.metrics.WebSocketReconnectsTotal.With(prometheus.Labels{}).Inc()
-
-			select {
-			case <-ctx.Done():
+			if !c.waitToReconnect(ctx, reconnectDelay) {
 				return
-			case <-time.After(reconnectDelay):
-				slog.Info("Attempting Zigbee2MQTT reconnection",
-					"url", safeWebSocketURL(c.cfg.WebSocket.URL),
-					"delay", reconnectDelay,
-				)
-				reconnectDelay = minDuration(reconnectDelay*2, maxReconnectDelay)
-
-				continue
 			}
+
+			reconnectDelay = minDuration(reconnectDelay*2, maxReconnectDelay)
+
+			continue
 		}
 
-		// Reset reconnect delay on successful connection
-		reconnectDelay = time.Second
+		connectedAt := time.Now()
 
 		if collectorSpan != nil {
 			collectorSpan.AddEvent("connection_successful")
@@ -237,9 +228,42 @@ func (c *Z2MCollector) run(ctx context.Context) {
 		// connection-attempt span: each message gets its own trace.
 		if err := c.readMessages(ctx); err != nil {
 			slog.Error("Error reading messages", "error", err)
-			c.metrics.WebSocketConnectionStatus.With(prometheus.Labels{}).Set(0)
 		}
+
+		// Zigbee2MQTT accepts a connection with a wrong token and then closes it, so
+		// only one that lasted shows that there is no need to slow down.
+		if time.Since(connectedAt) > maxReconnectDelay {
+			reconnectDelay = time.Second
+		}
+
+		if !c.waitToReconnect(ctx, reconnectDelay) {
+			return
+		}
+
+		reconnectDelay = minDuration(reconnectDelay*2, maxReconnectDelay)
 	}
+}
+
+// waitToReconnect records a lost or failed connection and waits before the next
+// attempt. It returns false if the collector is stopped first.
+func (c *Z2MCollector) waitToReconnect(ctx context.Context, delay time.Duration) bool {
+	c.metrics.WebSocketConnectionStatus.With(prometheus.Labels{}).Set(0)
+
+	select {
+	case <-ctx.Done():
+		return false
+	case <-c.done:
+		return false
+	case <-time.After(delay):
+	}
+
+	c.metrics.WebSocketReconnectsTotal.With(prometheus.Labels{}).Inc()
+	slog.Info("Attempting Zigbee2MQTT reconnection",
+		"url", safeWebSocketURL(c.cfg.WebSocket.URL),
+		"delay", delay,
+	)
+
+	return true
 }
 
 // connect establishes a WebSocket connection to Zigbee2MQTT

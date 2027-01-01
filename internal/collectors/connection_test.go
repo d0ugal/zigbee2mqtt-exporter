@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -162,5 +163,32 @@ func TestBridgeStateClearedOnDisconnect(t *testing.T) {
 
 	if n := testutil.CollectAndCount(c.metrics.BridgeState); n != 0 {
 		t.Errorf("bridge_state series = %d, want none while disconnected", n)
+	}
+}
+
+// Zigbee2MQTT accepts a connection with a wrong token and closes it at once. That
+// must not turn into a tight loop of connections.
+func TestDroppedConnectionIsRetriedSlowly(t *testing.T) {
+	var connections atomic.Int32
+
+	url := websocketServer(t, func(*websocket.Conn) { connections.Add(1) })
+	c := connectionCollector(t, url, false)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	c.Start(ctx)
+	time.Sleep(1500 * time.Millisecond)
+
+	if n := connections.Load(); n != 2 {
+		t.Errorf("connected %d times in 1.5 s, want 2", n)
+	}
+
+	if got := testutil.ToFloat64(c.metrics.WebSocketReconnectsTotal); got != 1 {
+		t.Errorf("reconnects = %v, want 1", got)
+	}
+
+	if got := testutil.ToFloat64(c.metrics.WebSocketConnectionStatus); got != 0 {
+		t.Errorf("connection status = %v while disconnected, want 0", got)
 	}
 }
