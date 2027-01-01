@@ -12,8 +12,8 @@ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UF
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/cloudwego/base64x v0.1.8 h1:c54PeTWOfpVYC6e42dLgEbDbvAZ/6dNGGL4wbbNpmgo=
 github.com/cloudwego/base64x v0.1.8/go.mod h1:VEYEol/x0xA9P93z6mwf9YjxIvHJxPcm0xAhfFvjOkQ=
-github.com/d0ugal/promexporter v1.14.80 h1:BP/RsRgEanIQtyEICdzB1IneYXHefFvoLLSlTyW7cXg=
-github.com/d0ugal/promexporter v1.14.80/go.mod h1:b8fS7dBgAgVCJQatrr5MVl6eL9pDl87Qi6+UvRu/StQ=
+github.com/d0ugal/promexporter v1.14.81 h1:swgE5Lzk5Li36gjTz+0MXifcmDXUfY/9sf5XrkHGCMA=
+github.com/d0ugal/promexporter v1.14.81/go.mod h1:b8fS7dBgAgVCJQatrr5MVl6eL9pDl87Qi6+UvRu/StQ=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
