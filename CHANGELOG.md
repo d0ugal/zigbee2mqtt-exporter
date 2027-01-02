@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.19](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.18...v3.6.19) (2027-01-02)
+
+
+### Bug Fixes
+
+* Update module github.com/d0ugal/promexporter to v1.14.81 ([993f0a6](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/993f0a6d5e88bd8a450f0300a70dae3f98309e11))
+* wait before reconnecting after a dropped connection ([c3d49fc](https://github.com/d0ugal/zigbee2mqtt-exporter/commit/c3d49fc2512163369d5f8af346a1742ec33d50b7))
+
 ## [3.6.18](https://github.com/d0ugal/zigbee2mqtt-exporter/compare/v3.6.17...v3.6.18) (2027-01-01)
 
 
